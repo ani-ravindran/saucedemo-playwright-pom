@@ -1,14 +1,13 @@
 import { Page, Locator } from '@playwright/test';
-
+import { BasePage } from './BasePage';
 /**
  * Covers all three checkout screens on saucedemo:
  * 1. Your Information (name and postcode form)
  * 2. Overview (items, subtotal, tax, total)
  * 3. Complete (order confirmation)
  */
-export class CheckoutPage {
-  readonly page: Page;
-
+export class CheckoutPage extends BasePage {
+  
   // Step 1 - Your Information
   readonly firstNameInput: Locator;
   readonly lastNameInput: Locator;
@@ -27,8 +26,7 @@ export class CheckoutPage {
   readonly completeHeader: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-
+    super(page);
     this.firstNameInput = page.getByTestId('firstName');
     this.lastNameInput = page.getByTestId('lastName');
     this.postalCodeInput = page.getByTestId('postalCode');
@@ -60,9 +58,10 @@ export class CheckoutPage {
 
   /** Prices of every item on the Overview screen, in cents. */
   async getItemPricesInCents(): Promise<number[]> {
-    const texts = await this.itemPrices.allTextContents();
-    return texts.map(toCents);
-  }
+  await this.itemPrices.first().waitFor();
+  const texts = await this.itemPrices.allTextContents();
+  return texts.map(toCents);
+}
 
   async getSubtotalInCents(): Promise<number> {
     return toCents(await this.subtotalLabel.textContent());

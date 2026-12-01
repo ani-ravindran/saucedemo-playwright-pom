@@ -31,7 +31,4 @@ export class CartPage extends BasePage {
   await item.getByRole('button', { name: 'Remove' }).click();
 }
 
-  async checkout() {
-  await this.page.getByTestId('checkout').click();
-}
 }

@@ -43,5 +43,5 @@ test('cart icon navigates to cart page with added item', async ({ page }) => {
   await inventoryPage.goToCart();
 
   expect(await cartPage.hasItem(products.backpack)).toBe(true);
-  expect(await cartPage.getItemCount()).toBe(1);
+  await expect(cartPage.cartItems).toHaveCount(1);
 });

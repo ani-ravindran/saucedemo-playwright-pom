@@ -31,9 +31,9 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     testIdAttribute: 'data-test',
-    launchOptions: {
-    slowMo: 500, // milliseconds delay between each action
-    },
+    // launchOptions: {
+    // slowMo: 500, // milliseconds delay between each action
+    // },
   },
 
   /* Configure projects for major browsers */

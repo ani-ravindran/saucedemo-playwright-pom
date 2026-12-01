@@ -9,3 +9,11 @@ test('standard user can log in', async ({ page }) => { // Playwright automatical
 
   await expect(page).toHaveURL(/inventory.html/);
 });
+
+test('locked out user sees an error message', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login(users.lockedOut.username, users.lockedOut.password);
+
+  await expect(page.getByTestId('error')).toContainText('locked out');
+});

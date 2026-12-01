@@ -23,11 +23,11 @@ test('removing an item updates the cart', async () => {
   await inventoryPage.addItemToCart(products.bikeLight);
   await inventoryPage.goToCart();
 
-  expect(await cartPage.getItemCount()).toBe(2);
+  await expect(cartPage.cartItems).toHaveCount(2);
 
   await cartPage.removeItem(products.backpack);
 
-  expect(await cartPage.getItemCount()).toBe(1);
+  await expect(cartPage.cartItems).toHaveCount(1);
   expect(await cartPage.hasItem(products.backpack)).toBe(false);
   expect(await cartPage.hasItem(products.bikeLight)).toBe(true);
 });

@@ -26,6 +26,7 @@ export class InventoryPage extends BasePage {
   }
 
   async goToCart() {
-    await this.cartIcon.click();
-  }
+  await this.cartIcon.click();
+  await this.page.waitForURL('**/cart.html');
+}
 }
